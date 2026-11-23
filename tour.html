@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>목포 하루 여행 | 처음 오는 20·30대를 위한 가이드</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap">
+<style>
+/* index.html과 같은 색상·폰트 (다크모드 포함) */
+:root{--bg:#f6f1ea;--card:#fff;--text:#3b2a1f;--muted:#8a7667;--accent:#c4604a;--link:#5b3a24;--btn-hover:#a94c38;--line:#e8dfd5;--deep:#5b3a24;--soft:#efe6da;--bar:rgba(246,241,234,.94);--serif:"Noto Serif KR","Batang",serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1511;--card:#271d17;--text:#f1e4d6;--muted:#b9a290;--accent:#ee8a73;--link:#ee8a73;--btn-hover:#f19a85;--line:#42342b;--deep:#3a2b22;--soft:#33261e;--bar:rgba(28,21,17,.94);color-scheme:dark}}
+h1,h2{font-family:var(--serif)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* 상단 바: 맨 위 홈으로 링크 */
+.topbar{position:sticky;top:0;z-index:20;background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.home{font-weight:700;text-decoration:none;color:var(--link);white-space:nowrap}
+.home:hover{text-decoration:underline}
+.nav{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{text-decoration:none;color:var(--muted);font-size:.92rem;white-space:nowrap;padding:4px 2px}
+.nav a:hover{color:var(--link)}
+
+/* 사진 대신 쓰는 아이콘 타일 */
+.ph{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:clamp(3rem,10vw,4.6rem)}
+.ph span{filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+.g1{background:linear-gradient(135deg,#cfe3e8,#f1e7d6)}.g2{background:linear-gradient(135deg,#f3dccb,#f7efe0)}.g3{background:linear-gradient(135deg,#d6e6d4,#eef3e2)}
+.g4{background:linear-gradient(135deg,#d9d6ec,#f1e9f4)}.g5{background:linear-gradient(135deg,#f6e2c4,#fbf1dc)}.g6{background:linear-gradient(135deg,#c9dfe0,#e3efe9)}
+
+/* 히어로 */
+.hero{position:relative;color:#fff;background:linear-gradient(135deg,#5b3a24,#8a5a3b 55%,#c4604a);overflow:hidden}
+.hero .bg{position:absolute;inset:0;font-size:3rem;opacity:.16}
+.hero .bg i{position:absolute;font-style:normal}
+.hero .bg i:nth-child(1){left:8%;top:18%}.hero .bg i:nth-child(2){right:10%;top:14%}.hero .bg i:nth-child(3){left:16%;bottom:12%}.hero .bg i:nth-child(4){right:18%;bottom:16%}.hero .bg i:nth-child(5){left:48%;top:8%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55));z-index:1}
+.hero .wrap{position:relative;z-index:2;padding-top:84px;padding-bottom:84px;text-align:center}
+.hero small{letter-spacing:.2em;opacity:.9}
+.hero h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.25;margin:12px 0 14px;letter-spacing:-.02em}
+.hero p{max-width:560px;margin:0 auto 26px;opacity:.95}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 30px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{background:var(--btn-hover)}
+.btn.ghost{background:transparent;border:1.5px solid #fff;margin-left:8px}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+
+/* 섹션 공통 */
+section{padding:64px 0 8px}
+.eyebrow{color:var(--link);font-weight:700;font-size:.85rem;letter-spacing:.12em}
+h2{font-size:clamp(1.5rem,4.5vw,2rem);margin:4px 0 8px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 28px;max-width:640px}
+.tag{display:inline-block;background:var(--soft);color:var(--link);border-radius:6px;font-size:.75rem;padding:1px 8px;margin-left:6px;vertical-align:middle;font-weight:600}
+.note{color:var(--muted);font-size:.85rem;margin-top:12px}
+
+/* 한눈에 */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:-34px;position:relative;z-index:3}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.fact b{display:block;font-size:1.35rem;color:var(--link)}
+.fact span{color:var(--muted);font-size:.88rem}
+
+/* 대표 장소 */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-bottom:40px}
+.feature:nth-child(even) .ph{order:2}
+.feature h3{font-size:1.4rem;margin:2px 0 8px}
+.feature p{margin:0 0 10px;color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--soft);border-radius:999px;padding:3px 12px;font-size:.82rem;color:var(--link)}
+
+/* 카드 그리드 */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{border-radius:0;aspect-ratio:16/7}
+.card .body{padding:16px 18px 18px}
+.card h3{margin:0 0 4px;font-size:1.08rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.card .menu{margin-top:10px;font-size:.85rem;color:var(--link);font-weight:600}
+
+/* 필터 */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font-family:inherit;font-size:.92rem}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* 9미 */
+.nine{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.nine div{background:var(--deep);color:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:600}
+.nine em{display:block;font-style:normal;font-size:.75rem;opacity:.7;font-weight:400}
+
+/* 타임라인 */
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--accent)}
+.timeline li{position:relative;padding:0 0 26px 20px}
+.timeline li::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;background:var(--accent);border:3px solid var(--bg);border-radius:50%}
+.timeline time{font-weight:700;color:var(--link)}
+.timeline h3{margin:0;font-size:1.05rem}
+.timeline p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+
+/* 표 */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{background:var(--soft)}
+td.n{text-align:right;white-space:nowrap}
+
+/* 팁 / 문의 */
+.tips{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tip{background:var(--soft);border-radius:14px;padding:18px}
+.tip b{display:block;margin-bottom:4px}
+.contact{margin:64px 0 0;background:var(--deep);color:#fff;padding:56px 0;text-align:center}
+.contact p{opacity:.85;margin:0 auto 22px;max-width:520px}
+footer{padding:24px 0;text-align:center;color:var(--muted);font-size:.85rem}
+
+.themes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.theme .ic{font-size:1.8rem}.theme h3{margin:6px 0 4px;font-size:1.05rem}.theme p{margin:0;color:var(--muted);font-size:.92rem}
+.theme .chips{margin-top:10px}
+.how{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.how div{border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0;padding:16px 18px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how b{display:block;margin-bottom:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:var(--text)}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.check label{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.check input{accent-color:var(--accent);width:18px;height:18px}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+@media(max-width:720px){
+  .feature{grid-template-columns:1fr;gap:14px}
+  .feature:nth-child(even) .ph{order:0}
+  .hero .wrap{padding-top:60px;padding-bottom:70px}
+  .btn.ghost{margin:10px 0 0}
+  section{padding-top:48px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a class="home" href="index.html">← 홈으로</a>
+  <nav class="nav">
+    <a href="#spots">명소</a><a href="#food">맛집</a><a href="#course">일정</a><a href="#cost">비용</a><a href="#tips">팁</a><a href="#faq">FAQ</a><a href="#contact">문의</a>
+  </nav>
+</div></div>
+
+<header class="hero">
+  <div class="bg"><i>🌊</i><i>🚡</i><i>⛰️</i><i>🦀</i><i>🌅</i></div>
+  <div class="wrap">
+    <small>MOKPO · ONE DAY TRIP</small>
+    <h1>목포, 하루면<br>충분히 반하는 도시</h1>
+    <p>바다를 가로지르는 케이블카, 근대 골목, 그리고 목포 9미(味).<br>처음 와도 어렵지 않게, 하루 동안 알차게 즐기는 코스예요.</p>
+    <a class="btn" href="#course">하루 코스 보기</a><a class="btn ghost" href="#food">맛집 먼저 보기</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="facts">
+    <div class="fact"><b>3,234m</b><span>국내 최장 해상케이블카</span></div>
+    <div class="fact"><b>목포 9미</b><span>세발낙지·민어회·갈치조림 등</span></div>
+    <div class="fact"><b>근대 골목</b><span>개항 이후의 건물을 걷는 시간여행</span></div>
+    <div class="fact"><b>야경</b><span>평화광장 춤추는 바다분수</span></div>
+  </div>
+
+  <section id="spots">
+    <div class="eyebrow">MUST VISIT</div>
+    <h2>처음이라면 여기부터</h2>
+    <p class="lead">목포를 대표하는 세 곳이에요. 이 셋만 돌아도 목포의 바다·산·역사를 모두 만날 수 있어요.</p>
+
+    <article class="feature">
+      <div class="ph g2"><span>🚡</span></div>
+      <div>
+        <div class="eyebrow">01</div>
+        <h3>목포 해상케이블카</h3>
+        <p>총길이 3,234m로 국내에서 운영 중인 해상케이블카 가운데 가장 긴 곳이에요. 유달산 쪽 승강장에서 타면 목포 앞바다와 다도해의 섬들이 펼쳐지고, 종착지인 고하도에서는 해안선을 따라 만든 해상데크를 걸을 수 있어요.</p>
+        <div class="chips"><span class="chip">국내 최장</span><span class="chip">고하도 해상데크</span><span class="chip">뷰 맛집</span></div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="ph g3"><span>⛰️</span></div>
+      <div>
+        <div class="eyebrow">02</div>
+        <h3>유달산</h3>
+        <p>부담스럽지 않은 높이라 가볍게 오르기 좋고, 정상에 가까워질수록 목포 시내와 바다가 함께 펼쳐져요. 일등바위·이등바위·마당바위 같은 바위 명소와 이순신 장군 동상이 있는 유달산 공원도 둘러볼 수 있어요.</p>
+        <div class="chips"><span class="chip">일등바위</span><span class="chip">마당바위</span><span class="chip">시내 전망</span></div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="ph g4"><span>🏛️</span></div>
+      <div>
+        <div class="eyebrow">03</div>
+        <h3>목포 근대역사문화공간</h3>
+        <p>개항 이후에 지어진 옛 건축물과 빛바랜 골목이 이어져 있어요. 천천히 걸으며 목포의 과거와 현재를 만날 수 있고, 목포근대역사관(1관·2관)도 함께 들르기 좋아요.</p>
+        <div class="chips"><span class="chip">근대역사관</span><span class="chip">골목 산책</span><span class="chip">사진 명소</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="more">
+    <div class="eyebrow">MORE SPOTS</div>
+    <h2>시간이 되면 더 가볼 곳</h2>
+    <p class="lead">일정에 여유가 있거나 한 번 더 온다면 추천하는 곳들이에요.</p>
+    <div class="grid">
+      <div class="card"><div class="ph g5"><span>🎨</span></div><div class="body"><h3>시화골목 (서산동)</h3><p>골목 풍경으로 사진 찍기 좋은 곳으로 꼽혀요.</p></div></div>
+      <div class="card"><div class="ph g6"><span>🌊</span></div><div class="body"><h3>갓바위 &amp; 해상보행교</h3><p>천연기념물 갓바위를 바다 위 보행교에서 바라보며 걷는 코스예요.</p></div></div>
+      <div class="card"><div class="ph g1"><span>🌉</span></div><div class="body"><h3>목포 스카이워크</h3><p>유달해수욕장 백사장에서 바다 위로 길게 뻗은 산책로로, 목포대교가 한눈에 보여요.</p></div></div>
+      <div class="card"><div class="ph g2"><span>⛲</span></div><div class="body"><h3>평화광장 춤추는 바다분수</h3><p>음악과 조명, 물줄기가 어우러지는 목포의 대표 야경 콘텐츠예요.</p><div class="menu">보도 기준 저녁 8시 · 월요일 제외 (방문 전 확인)</div></div></div>
+      <div class="card"><div class="ph g3"><span>🦀</span></div><div class="body"><h3>목포 종합수산시장</h3><p>제철 수산물을 구경하고 살 수 있는 시장이에요.</p></div></div>
+      <div class="card"><div class="ph g4"><span>🕊️</span></div><div class="body"><h3>김대중노벨평화상기념관</h3><p>삼학도에 있는 기념관으로, 목포와 인연이 깊은 김대중 전 대통령의 이야기를 볼 수 있어요.</p></div></div>
+    </div>
+  </section>
+
+  <section id="food">
+    <div class="eyebrow">FOOD</div>
+    <h2>목포 맛집 리스트</h2>
+    <p class="lead">맛으로 시작해서 맛으로 끝나는 여행지예요. 아래는 여러 매체에 소개된 식당들이에요. 영업시간·휴무일·가격은 자주 바뀌니 방문 전에 꼭 확인하세요.</p>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-f="all">전체</button><button class="tab" data-f="sea">해산물</button><button class="tab" data-f="meal">식사</button><button class="tab" data-f="snack">간식·빵</button>
+    </div>
+    <div class="grid" id="foods">
+      <div class="card" data-c="sea"><div class="ph g5"><span>🐟</span></div><div class="body"><h3>영란횟집</h3><p>중앙동의 민어회 전문점으로 소개돼요. 민어회와 민어전, 민어초무침 등을 맛볼 수 있어요.</p><div class="menu">대표: 민어회</div></div></div>
+      <div class="card" data-c="meal"><div class="ph g6"><span>🍚</span></div><div class="body"><h3>초원음식점</h3><p>꽃게살비빔밥으로 소개되는 곳이고, 갈치조림(메뉴판엔 갈치찜) 명인이 운영한다고 알려져 있어요. 목포역에서 가까워요.</p><div class="menu">대표: 꽃게살비빔밥 · 갈치조림</div></div></div>
+      <div class="card" data-c="meal"><div class="ph g1"><span>🍜</span></div><div class="body"><h3>태동반점</h3><p>목포에서만 맛볼 수 있다는 '중깐'이 인기예요. 얇은 면에 양파와 다진 고기 소스를 얹어 먹는 메뉴예요.</p><div class="menu">대표: 중깐</div></div></div>
+      <div class="card" data-c="meal"><div class="ph g2"><span>🥩</span></div><div class="body"><h3>성식당</h3><p>한우 암소를 쓰는 전라도 전통 떡갈비로 현지인에게도 손꼽히는 곳이에요.</p><div class="menu">대표: 전라도 떡갈비</div></div></div>
+      <div class="card" data-c="sea"><div class="ph g3"><span>🍲</span></div><div class="body"><h3>조선쫄복탕</h3><p>목포시가 지정한 으뜸 맛집으로 소개된 복요리 식당이에요.</p><div class="menu">대표: 쫄복탕</div></div></div>
+      <div class="card" data-c="snack"><div class="ph g4"><span>🥖</span></div><div class="body"><h3>코롬방제과점</h3><p>목포를 대표하는 오래된 빵집으로 소개돼요. 케이블카 승강장 근처라 동선에 넣기 좋아요.</p><div class="menu">간식·빵</div></div></div>
+    </div>
+
+    <h2 style="margin-top:44px">이것만 알면 목포 미식 끝, 9미(味)</h2>
+    <p class="lead">목포시가 꼽은 9가지 대표 음식이에요. 메뉴판에서 이 이름이 보이면 도전해 보세요.</p>
+    <div class="nine">
+      <div>세발낙지<em>다리가 가는 낙지</em></div><div>홍어삼합<em>홍어·돼지고기·신김치</em></div><div>민어회</div>
+      <div>꽃게무침</div><div>갈치조림</div><div>병어회(찜)</div><div>준치무침</div><div>아구탕(찜)</div><div>우럭간국</div>
+    </div>
+    <p class="note">주전부리: 목포솜빵, 비파다쿠아즈, 맛김새우칩, 쑥꿀레, 쫀드기 등이 목포 대표 간식으로 소개돼요.</p>
+  </section>
+
+  <section id="theme">
+    <div class="eyebrow">FOR YOU</div>
+    <h2>취향별로 골라 보세요</h2>
+    <p class="lead">하루가 짧게 느껴진다면, 내가 좋아하는 것부터 챙겨 보세요.</p>
+    <div class="themes">
+      <div class="theme"><div class="ic">📸</div><h3>사진이 최고인 사람</h3><p>골목과 바다 풍경이 예쁜 곳 위주로 돌아요.</p><div class="chips"><span class="chip">시화골목</span><span class="chip">갓바위</span><span class="chip">스카이워크</span></div></div>
+      <div class="theme"><div class="ic">🍽️</div><h3>먹으러 온 사람</h3><p>9미 중 두세 가지를 골라 도전해 보세요.</p><div class="chips"><span class="chip">민어회</span><span class="chip">꽃게살비빔밥</span><span class="chip">갈치조림</span></div></div>
+      <div class="theme"><div class="ic">🚌</div><h3>걷는 건 싫은 사람</h3><p>시티버스와 케이블카로 편하게 둘러보는 방법이 있어요.</p><div class="chips"><span class="chip">시티버스</span><span class="chip">해상케이블카</span></div></div>
+      <div class="theme"><div class="ic">🌙</div><h3>야경이 궁금한 사람</h3><p>해 질 무렵 이후에 즐길 거리를 일정 끝에 넣어 보세요.</p><div class="chips"><span class="chip">평화광장 바다분수</span></div></div>
+      <div class="theme"><div class="ic">📚</div><h3>이야기를 좋아하는 사람</h3><p>목포의 역사와 인물 이야기를 따라가 보세요.</p><div class="chips"><span class="chip">근대역사관</span><span class="chip">김대중노벨평화상기념관</span></div></div>
+      <div class="theme"><div class="ic">☔</div><h3>비 오는 날</h3><p>실내에서 볼 수 있는 전시 공간을 먼저 넣어 보세요.</p><div class="chips"><span class="chip">근대역사관</span><span class="chip">기념관</span><span class="chip">맛집 투어</span></div></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="eyebrow">GETTING THERE</div>
+    <h2>가는 방법 &amp; 돌아다니는 법</h2>
+    <div class="how">
+      <div><b>🚆 기차로 가기</b>목포역은 호남선 종착역으로, 서울 방면에서 KTX로 갈 수 있어요. 승차권은 코레일톡 앱에서 예매해요. 소요 시간과 요금은 출발지마다 달라서 앱에서 확인하세요.</div>
+      <div><b>🚶 역 주변부터</b>목포는 도시 규모가 작아 주요 명소 사이 거리가 가깝다고 알려져 있어요. 맛집도 목포역 근처에 많아서 첫 끼를 먹고 출발하기 좋아요.</div>
+      <div><b>🚌 시티버스·택시</b>시티버스는 주요 명소를 한 번에 돌아요. 일정이 빠듯할 때는 택시를 섞어 쓰는 것도 방법이에요.</div>
+    </div>
+  </section>
+
+  <section id="course">
+    <div class="eyebrow">ONE DAY COURSE</div>
+    <h2>하루 일정표 <span class="tag">시간은 예시</span></h2>
+    <p class="lead">목포는 주요 명소가 서로 가까워서 하루에 알차게 돌 수 있어요. 아래 시간은 예시이니 컨디션에 맞게 조절하세요.</p>
+    <ol class="timeline">
+      <li><time>09:30 (예시)</time><h3>목포역 도착 · 든든한 아침</h3><p>역 근처에서 꽃게살비빔밥이나 갈치조림으로 시작해요.</p></li>
+      <li><time>10:30 (예시)</time><h3>근대역사문화공간 산책</h3><p>옛 건물과 골목을 걸으며 근대역사관도 둘러봐요.</p></li>
+      <li><time>12:30 (예시)</time><h3>점심 · 목포 9미</h3><p>민어회, 떡갈비, 중깐 중 하나를 골라 보세요.</p></li>
+      <li><time>14:00 (예시)</time><h3>목포 해상케이블카</h3><p>바다를 건너 고하도 해상데크까지 다녀와요.</p></li>
+      <li><time>16:00 (예시)</time><h3>유달산 · 노적봉 산책</h3><p>일등·이등·마당바위 중 가볼 곳을 골라 전망을 즐겨요.</p></li>
+      <li><time>18:00 (예시)</time><h3>시화골목 또는 코롬방제과점 간식</h3><p>사진도 찍고 주전부리도 맛봐요.</p></li>
+      <li><time>20:00 (예시)</time><h3>평화광장 바다분수로 마무리</h3><p>운영 요일과 시간은 방문 전에 확인하세요.</p></li>
+    </ol>
+  </section>
+
+  <section id="cost">
+    <div class="eyebrow">BUDGET</div>
+    <h2>예상 비용 <span class="tag">금액은 예시</span></h2>
+    <div class="scroll"><table>
+      <thead><tr><th>항목</th><th>설명</th><th class="n">금액(예시)</th></tr></thead>
+      <tbody>
+        <tr><td>교통비</td><td>기차·시내 이동</td><td class="n">20,000원</td></tr>
+        <tr><td>식사</td><td>아침·점심·저녁</td><td class="n">45,000원</td></tr>
+        <tr><td>케이블카 등 이용료</td><td>입장·체험</td><td class="n">25,000원</td></tr>
+        <tr><td>간식·카페</td><td>빵, 주전부리, 음료</td><td class="n">10,000원</td></tr>
+        <tr><td><b>합계</b></td><td></td><td class="n"><b>100,000원</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">※ 모든 금액은 예시이며 실제 요금이 아닙니다. 요금은 각 시설·식당에서 확인하세요.</p>
+  </section>
+
+  <section id="tips">
+    <div class="eyebrow">TIPS</div>
+    <h2>처음 오는 분들을 위한 꿀팁</h2>
+    <div class="tips">
+      <div class="tip"><b>🚌 뚜벅이라면 시티버스</b>목포시 시티투어는 시화골목·스카이워크·유달산·근대역사관·종합수산시장·해상케이블카 등을 돌아요. 보도 기준 월요일 제외 매일 1회, 목포시청 홈페이지에서 예약해요. (운영 정보는 변동될 수 있어요)</div>
+      <div class="tip"><b>👟 편한 신발</b>골목과 유달산을 걷는 시간이 많아서 운동화를 추천해요.</div>
+      <div class="tip"><b>🕗 운영 시간 확인</b>휴무일이 있는 식당과 시설이 많아요. 가기 전에 한 번만 확인하세요.</div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="eyebrow">FAQ</div>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>하루만으로 충분한가요?</summary><p>핵심 명소(케이블카·유달산·근대역사문화공간)는 가까워서 하루에 돌 수 있다고 소개돼요. 다만 맛집과 야경까지 느긋하게 즐기고 싶다면 1박 2일을 추천하는 코스도 많아요.</p></details>
+    <details><summary>차가 없어도 괜찮나요?</summary><p>괜찮아요. 시티버스와 택시, 도보를 조합하면 돼요. 목포시 시티버스는 목포시청 홈페이지에서 예약할 수 있다고 보도됐어요.</p></details>
+    <details><summary>혼자 와도 재미있을까요?</summary><p>걷기 좋은 골목과 전망 명소가 많아서 혼자 여행하기에도 잘 어울려요. 다만 회·조림 같은 메뉴는 2인분부터인 곳이 있으니 식당에 미리 물어보세요.</p></details>
+    <details><summary>가장 좋은 시기는 언제인가요?</summary><p>계절마다 매력이 달라요. 봄에는 갓바위 해상보행교와 유달산 산책이 좋다고 소개됐고, 민어회는 여름 보양식으로 알려져 있어요.</p></details>
+    <details><summary>가격과 시간 정보는 정확한가요?</summary><p>이 페이지의 일정 시간과 비용은 예시예요. 실제 운영 시간과 요금은 방문 전에 각 시설과 식당에서 확인해 주세요.</p></details>
+  </section>
+
+  <section id="check">
+    <div class="eyebrow">CHECKLIST</div>
+    <h2>출발 전 체크리스트</h2>
+    <p class="lead">눌러서 체크해 보세요.</p>
+    <ul class="check">
+      <li><label><input type="checkbox"><span>기차표 예매</span></label></li>
+      <li><label><input type="checkbox"><span>가고 싶은 식당 휴무일 확인</span></label></li>
+      <li><label><input type="checkbox"><span>케이블카 운행 여부 확인</span></label></li>
+      <li><label><input type="checkbox"><span>편한 운동화</span></label></li>
+      <li><label><input type="checkbox"><span>보조배터리</span></label></li>
+      <li><label><input type="checkbox"><span>얇은 겉옷 (바닷바람)</span></label></li>
+      <li><label><input type="checkbox"><span>우산·선크림</span></label></li>
+      <li><label><input type="checkbox"><span>시티버스 예약</span></label></li>
+    </ul>
+  </section>
+</main>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#e4d7c0">CONTACT</div>
+    <h2>궁금한 점이 있다면</h2>
+    <p>코스 변경, 단체 일정, 기타 궁금한 점을 문의해 주세요.<br>(연락처는 예시입니다)</p>
+    <a class="btn" href="mailto:example@example.com?subject=목포 하루 코스 문의">문의하기</a>
+  </div>
+</div>
+<footer>© 목포 하루 여행 가이드 · 정보는 여러 매체 보도를 참고했으며, 요금·시간은 방문 전 확인이 필요합니다. <br><a href="index.html">← 홈으로</a></footer>
+
+<script>
+document.getElementById('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('.tab'); if(!b) return;
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});
+  b.classList.add('on');
+  var f=b.dataset.f;
+  document.querySelectorAll('#foods .card').forEach(function(c){
+    c.style.display=(f==='all'||c.dataset.c===f)?'':'none';
+  });
+});
+</script>
+</body>
+</html>
